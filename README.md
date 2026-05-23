@@ -1,7 +1,5 @@
 # Web Scraper for LLM RAG Context
 
-**Author:** Sevendi Eldrige Rifki Poluan (May 2026)
-
 A configurable web scraper that converts documentation websites into clean markdown files, optimized for use as RAG (Retrieval-Augmented Generation) context for LLMs.
 
 ## Features
