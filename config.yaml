@@ -1,0 +1,74 @@
+# Web Scraping Configuration for LLM RAG Context
+# ==============================================
+
+# Main URL to start scraping from
+main_url: "https://www.mql5.com/en/docs"
+
+# Output settings
+output:
+  directory: "./output"           # Base output directory
+  create_subfolder: true          # Create a subfolder named after the website domain
+  single_file: false              # false = separate file per page (better for large docs)
+  filename: "scraped_docs.md"     # Output filename (when single_file is true)
+  init_git_repo: true             # Initialize output folder as a separate Git repo
+
+# Scraping settings
+scraping:
+  max_pages: 0                      # Maximum number of pages to scrape (0 = unlimited)
+  max_depth: 100                    # Maximum link depth from main URL (0 = only main page)
+  delay_seconds: 1                  # Delay between requests (be respectful to servers)
+  timeout_seconds: 30               # Request timeout
+  skip_already_scraped: true        # Skip URLs that were scraped in previous runs (uses .history_<domain>.json)
+  
+  # URL restrictions
+  same_domain_only: true            # Stay within the same domain
+  restrict_to_base_path: true       # Only scrape URLs under the main_url path
+  allowed_languages:                # Only scrape pages in these languages (empty = all)
+    - "en"                          # English only (matches /en/ in URL)
+  
+  # URL filtering
+  include_patterns:               # Only scrape URLs matching these patterns (regex)
+    - ".*"                        # Default: match all
+  exclude_patterns:               # Skip URLs matching these patterns (regex)
+    - ".*\\.(pdf|zip|tar|gz|exe|dmg)$"  # Skip binary files
+    - ".*/api/.*"                 # Skip API endpoints
+    - ".*\\?.*"                   # Skip URLs with query parameters (optional)
+
+# Content extraction settings
+content:
+  # CSS selectors for main content (tries in order, uses first match)
+  selectors:
+    - "article"
+    - "main"
+    - ".content"
+    - ".documentation"
+    - "#content"
+    - "body"
+  
+  # Elements to remove from extracted content
+  remove_selectors:
+    - "nav"
+    - "header"
+    - "footer"
+    - ".sidebar"
+    - ".navigation"
+    - ".ads"
+    - ".comments"
+    - "script"
+    - "style"
+    - "noscript"
+
+  # Include metadata in output
+  include_metadata: true          # Add URL, title, scrape date to each page
+
+# Headers for requests (helps avoid blocking)
+headers:
+  User-Agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+  Accept-Language: "en-US,en;q=0.5"
+
+# Logging
+logging:
+  level: "INFO"                   # DEBUG, INFO, WARNING, ERROR
+  # Note: Log files are automatically created in logs/ folder with timestamp
+  # e.g., logs/scraper_20260521_143052.log

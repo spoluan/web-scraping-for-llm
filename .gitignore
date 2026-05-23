@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+.env
+
+# Logs
+*.log
+scraper.log
+logs/
+
+# History files (track scraped URLs)
+.history_*.json
+
+# Output (uncomment if you don't want to track scraped content)
+# output/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
